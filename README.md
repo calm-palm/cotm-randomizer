@@ -1,9 +1,9 @@
-# Castlevania: Circle of the Moon Randomizer 1.4.2
+# Castlevania: Circle of the Moon Randomizer 1.4.3
 
 Reverse engineering and game program: DevAnj
 Optional and/or quality-of-life patches: Fusecavator and Liquid Cat
 Randomizer logic and patch program: spooky
-Reworked item logic and additional features: Malaert64
+Reworked item logic and additional features: TheOneCalledJ
 Emotional support: Circle of the Moon Speedrunning Discord @ https://discord.gg/Ae7Qjd5xDu
 
 Try the randomizer online: https://rando.circleofthemoon.com/ 
@@ -11,7 +11,7 @@ Note: Seeds are not shared between the website and the application releases.
 
 # Easy visual guide:
 
-Malaert64 has prepared a great guide for the randomizer. Read it here: https://docs.google.com/document/d/1uot4BD9XW7A--A8ecgoY8mLK_vSoQRpY5XCkzgas87c/view?usp=sharing
+TheOneCalledJ has prepared a great guide for the randomizer. Read it here: https://docs.google.com/document/d/1uot4BD9XW7A--A8ecgoY8mLK_vSoQRpY5XCkzgas87c/view?usp=sharing
 
 It is a very useful resource for beginners to the game, and importantly, it contains a map that shows the area
 boundaries used by the countdown meter (they are not always intuitive: for example, the outdoor hallway with Obervation
