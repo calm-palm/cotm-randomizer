@@ -171,10 +171,10 @@ static void displayMenu(struct seed_options *options)
     printf("[%s] 9. Select optional balance changes. Starred when any optional balance change is enabled.\n", (options->applyBuffFamiliars || options->applyBuffSubweapons || options->applyShooterStrength) ? checked : unchecked);
     printf("[%s] 10. Allow activating Pluto + Griffin (increased speed) even when the cards are not obtained.\n", options->applyAllowSpeedDash ? checked : unchecked);
     printf("[%s] 11. Halve the number of placed DSS cards. You will not be able to obtain all DSS cards. Cards could randomly be skewed to action or attribute.\n", options->halveDSSCards ? checked : unchecked);
-    printf("[%s] 12. Guarantee that Pluto and Griffin cards are placed when DSS cards are halved.\n", options->alwaysRandPlutoGriffin ? checked : unchecked);
+    printf("[%s] 12. Ensure the Pluto and Griffin cards are placed when the DSS card count is halved.\n", options->alwaysRandPlutoGriffin ? checked : unchecked);
     printf("[%s] 13. Display a counter on the HUD showing the number of magic items and cards remaining in the current area.\n", options->countdown ? checked : unchecked);
     printf("[%s] 14. Randomize which sub-weapon is in which sub-weapon location. The numbers of sub-weapons present in the original game are preserved. Subweapons are only placed in locations that already had a sub-weapon.\n", options->subweaponShuffle ? checked : unchecked);
-    printf("[%s] 15. Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons. Overrides sub-weapon shuffle (14).\n", options->oopsOnlyTwo ? checked : unchecked);
+    printf("[%s] 15. Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons (overrides option 14, the sub-weapon shuffle).\n", options->oopsOnlyTwo ? checked : unchecked);
     printf("[%s] 16. Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.\n", options->noMPDrain ? checked : unchecked);
     printf("[%s] 17. All bosses mode. A Last Key will be placed behind every boss except Dracula. All eight will be required. The other Last Key settings will be ignored.\n", options->allBossesRequired ? checked : unchecked);
     printf("[%s] 18. All bosses + Battle Arena mode. Same as previous, except a ninth key will be placed at the end of Battle Arena. The other Last Key settings will be ignored.\n", options->allBossesAndBattleArenaRequired ? checked : unchecked);

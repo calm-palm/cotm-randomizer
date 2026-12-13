@@ -108,10 +108,10 @@ Steam guide article: https://steamcommunity.com/sharedfiles/filedetails/?id=2612
    c. "Buff Shooter Strength": Increase the Shooter mode base strength and strength per level to match Vampirekiller.
 10. "Always Allow Speed Dash": Allow activating Pluto + Griffin (increased speed) even when the cards are not obtained.
 11. "Halve DSS Cards Placed": Halve the number of placed DSS cards. You will not be able to obtain all DSS cards. Cards could randomly be skewed to action or attribute.
-12. "Always Random Pluto and Griffin": Ensures the Pluto and Griffin cards are always placed when the DSS card count is halved.
+12. "Always Random Pluto and Griffin": Ensure the Pluto and Griffin cards are placed when the DSS card count is halved.
 13. "Countdown": Display a counter on the HUD showing the number of magic items and cards remaining in the current area.
 14. "Subweapon Shuffle": Randomize which sub-weapon is in which sub-weapon location. The numbers of sub-weapons present in the original game are preserved. Subweapons are only placed in locations that already had a sub-weapon.
-15. "Oops Only Two": Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons. Overrides Subweapon Shuffle (14).
+15. "Oops Only Two": Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons (overrides option 14, the sub-weapon shuffle).
 16. "No MP Drain":  Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.
 17. "All Bosses Required": A Last Key will be placed behind every boss except Dracula. All eight Last Keys will be required. The other Last Key settings will be ignored.
 18. "All Bosses and Battle Arena Required": Same as previous, except a ninth key will also be placed at the end of the Battle Arena. The other Last Key settings (and normal All Bosses logic) will be ignored.
