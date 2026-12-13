@@ -580,6 +580,6 @@
 #define INDEX_ENEMY_NIGHTMARE 138
 #define INDEX_ENEMY_LILIM 139
 #define INDEX_ENEMY_LILITH 140
-#define INDEX_ENEMY_COFFIN 141 /* It exists, but inherits its drops and stats from the Mummy enemy type so we never use it. I think this just exists so the name "Coffin" appears when you attack it. -Malaert64 */
+#define INDEX_ENEMY_COFFIN 141 /* It exists, but inherits its drops and stats from the Mummy enemy type so we never use it. I think this just exists so the name "Coffin" appears when you attack it. -TheOneCalledJ */
 
 #endif

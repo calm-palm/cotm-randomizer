@@ -41,8 +41,10 @@ int main (int argc, char *argv[])
         false, // doNotRandomizeItems
         false, // tieredItemsMode 
         false, // halveDSSCards
+        false, // alwaysRandPlutoGriffin
         false, // countdown
         false, // subweaponShuffle
+        false, // oopsOnlyTwo
         false, // noMPDrain
         false, // allBossesRequired
         false, // allBossesAndBattleArenaRequired
@@ -66,7 +68,7 @@ int main (int argc, char *argv[])
     }
 
     // Print a little credits line
-    printf("Castlevania: Circle of the Moon Randomizer\nReverse engineering and game program: DevAnj\nOptional patches: fusecavator\nRandomizer logic and patch program: spooky\nReworked item logic and additional features: Malaert64\nEmotional support: Circle of the Moon Speedrunning Discord @ https://discord.gg/Ae7Qjd5xDu\n");
+    printf("Castlevania: Circle of the Moon Randomizer\nReverse engineering and game program: DevAnj\nOptional patches: fusecavator\nRandomizer logic and patch program: spooky\nReworked item logic and additional features: TheOneCalledJ\nEmotional support: Circle of the Moon Speedrunning Discord @ https://discord.gg/Ae7Qjd5xDu\n");
     if (!headless){
         getchar();
     }
@@ -140,10 +142,14 @@ int main (int argc, char *argv[])
         options.tieredItemsMode = boolstorage;
         fscanf(optionsfile, "halveDSSCards %d #boolean\n", &boolstorage);
         options.halveDSSCards = boolstorage;
+        fscanf(optionsfile, "alwaysRandPlutoGriffin %d #boolean\n", &boolstorage);
+        options.alwaysRandPlutoGriffin = boolstorage;
         fscanf(optionsfile, "countdown %d #boolean\n", &boolstorage);
         options.countdown = boolstorage;
         fscanf(optionsfile, "subweaponShuffle %d #boolean\n", &boolstorage);
         options.subweaponShuffle = boolstorage;
+        fscanf(optionsfile, "oopsOnlyTwo %d #boolean\n", &boolstorage);
+        options.oopsOnlyTwo = boolstorage;
         fscanf(optionsfile, "noMPDrain %d #boolean\n", &boolstorage);
         options.noMPDrain = boolstorage;
         fscanf(optionsfile, "allBossesRequired %d #boolean\n", &boolstorage);

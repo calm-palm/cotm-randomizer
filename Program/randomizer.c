@@ -22,7 +22,7 @@ and HP and the like all associated with each other properly.
 
 Had to put this stuff here rather than addresses.h or randomizer.h 
 because of "multiple definition" errors on compile - probably something 
-screwy with the #include statements in this program. -Malaert64 */
+screwy with the #include statements in this program. -TheOneCalledJ */
 typedef struct {
     int index;
     char name[20];
@@ -929,7 +929,18 @@ static void populateItems(int reachable[], int item_assignment[], bool dssCards[
     int number_cards_to_place = options->halveDSSCards ? NUMBER_DSSCARDS / 2 : NUMBER_DSSCARDS;
     int chosen_card;
 
-    // Count placed DSS cards (will be nonzero if we placed ice/stone, which is likely)
+    // If option enabled, ensure Pluto and Griffin are placed somewhere.
+    if (options->alwaysRandPlutoGriffin) 
+    {
+        chosen_dss_pedestal = getRandomValidPedestal(reachable, item_assignment);
+        item_assignment[chosen_dss_pedestal] = CONSTANT_DSS_VALUE + INDEX_DSSCARD_PLUTO;
+        dssCards[INDEX_DSSCARD_PLUTO] = true;
+        chosen_dss_pedestal = getRandomValidPedestal(reachable, item_assignment);
+        item_assignment[chosen_dss_pedestal] = CONSTANT_DSS_VALUE + INDEX_DSSCARD_GRIFFIN;
+        dssCards[INDEX_DSSCARD_GRIFFIN] = true;
+    }
+
+    // Count placed DSS cards (will be nonzero if we placed ice/stone and Pluto + Griffin)
     for (i = 0; i < NUMBER_DSSCARDS; i++)
         if (dssCards[i])
             number_cards_placed++;
@@ -1027,7 +1038,7 @@ static int getRandomUnplacedDSSCard(bool dssCards[])
 
 static void populateEnemyDrops(int regular_drops[], int rare_drops[], int regular_drop_chance[], int rare_drop_chance[], struct seed_options *options)
 {
-    /* Item arrays and tables revised by Malaert64: 
+    /* Item arrays and tables revised by TheOneCalledJ: 
     low, mid, and high are for Tiered Item Mode (TIM) logic,
     while common and rare are used for normal (anything goes) logic. */
     int placed_low_items[NUMBER_LOW_ITEMS] = { 0 };
@@ -1228,7 +1239,7 @@ static void populateEnemyDrops(int regular_drops[], int rare_drops[], int regula
     /* ADDED IN 1.3: Set boss and candle items first to prevent boss drop duplicates. */
 
     /* I had to make this logic worse unfortunately, given I have 
-    different item placement arrays for normal and TIM logic. - Malaert64 */
+    different item placement arrays for normal and TIM logic. - TheOneCalledJ */
 
     if (options->tieredItemsMode) {
         /* Note: If item hard mode is enabled, make boss drops exclusive. */
@@ -1282,7 +1293,7 @@ static void populateEnemyDrops(int regular_drops[], int rare_drops[], int regula
         }
 
         /* Candle enemies are special cases, and I've restructured their 
-        logic to fit with the new system of placement arrays. -Malaert64 */
+        logic to fit with the new system of placement arrays. -TheOneCalledJ */
         else if (i == INDEX_ENEMY_SCARYCANDLE || i == INDEX_ENEMY_TRICKCANDLE || i == INDEX_ENEMY_MIMICCANDLE) {
             if (options->tieredItemsMode){
                 regular_drops[i] = selectDrop(high_items, placed_high_items, NUMBER_HIGH_ITEMS, false);
@@ -1311,7 +1322,7 @@ static void populateEnemyDrops(int regular_drops[], int rare_drops[], int regula
         /* Low-tier items drop from enemies that are trivial to farm (60 HP 
         or less) on normal drop logic, or enemies under 144 HP on TIM logic. */
         
-        /* Logic revised by Malaert64 to remove 
+        /* Logic revised by TheOneCalledJ to remove 
         massive if block checking enemy IDs. */
         else if ((!options->tieredItemsMode && enemies_data_table[i].hp <= 60) || (options->tieredItemsMode && enemies_data_table[i].hp <= 143)) {
             /* Low-tier enemy drops. */
@@ -1323,7 +1334,7 @@ static void populateEnemyDrops(int regular_drops[], int rare_drops[], int regula
             rare_drop_chance[i] = 300 + (rand() % 301);
         }
 
-        /* Rest of TIM Logic, by Malaert64. */
+        /* Rest of TIM Logic, by TheOneCalledJ. */
         else if (options->tieredItemsMode) {
             /* If under 370 HP, mid-tier enemy. */
             if (enemies_data_table[i].hp <= 369) {

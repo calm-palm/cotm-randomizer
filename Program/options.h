@@ -17,8 +17,10 @@ struct seed_options {
     bool doNotRandomizeItems;
     bool tieredItemsMode;
     bool halveDSSCards;
+    bool alwaysRandPlutoGriffin;
     bool countdown;
     bool subweaponShuffle;
+    bool oopsOnlyTwo;
     bool noMPDrain;
     bool allBossesRequired;
     bool allBossesAndBattleArenaRequired;

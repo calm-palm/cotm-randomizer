@@ -24,7 +24,7 @@ static int roll_subweapon(int *choices) {
   return (rand() % 5);
 }
 
-void subweapon_shuffle(FILE* rom, unsigned int seed) {
+void subweapon_shuffle(FILE* rom, unsigned int seed, bool only_two) {
   // probably safe to use rand without this do to the seed previously being set
   // but just for safety, force it
   srand(seed);
@@ -36,6 +36,20 @@ void subweapon_shuffle(FILE* rom, unsigned int seed) {
     6, // cross
     12 // stopwatch
   };
+
+  // If selected, change distribution of sub-weapons to only two, evenly split.
+  if (only_two) {
+    // Selection could probably be done better...
+    int index_1 = rand() % 5;
+    int index_2 = rand() % 4;
+    if (index_2 >= index_1) {index_2++;}
+    
+    // Update entries.
+    for (int i = 0; i < 5; i++) {
+      if (i == index_1 || i == index_2) { remaining[i] = 48; }
+      else { remaining[i] = 0; }
+    }
+  }
 
   for(int area_idx = 0; area_idx < NUM_AREAS; area_idx++) {
     // get address of room def start/end
