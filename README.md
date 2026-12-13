@@ -15,7 +15,7 @@ TheOneCalledJ has prepared a great guide for the randomizer. Read it here: https
 
 It is a very useful resource for beginners to the game, and importantly, it contains a map that shows the area
 boundaries used by the countdown meter (they are not always intuitive: for example, the outdoor hallway with Obervation
-Tower music, the outdoor armory with all subweapons near Machine Tower with Audience Room music, and the Battle Arena entrance
+Tower music, the outdoor armory with all sub-weapons near Machine Tower with Audience Room music, and the Battle Arena entrance
 outdoor area with Chapel Tower music are all actually in the Outer Wall area).
 
 # What it does:
@@ -104,20 +104,22 @@ Steam guide article: https://steamcommunity.com/sharedfiles/filedetails/?id=2612
 8. "Tiered Item Drops": Item drops are split into three tiers based on enemy HP: low-tier items are dropped by enemies under 144 HP, low and mid-tier items are dropped 144 - 369 HP, and mid and high-tier items are dropped by enemies with 370+ HP. Any rare items assigned to bosses are exclusive to them.
 9. Optional balance changes:
    a. "Buff Ranged Familiars": Doubles the damage dealt by projectiles fired by familiars.
-   b. "Buff SubWeapons": Increase regular and Shooter mode damage for some subweapons and corresponding item crush attacks (see BuffSubweapons.ips below for exact changes).
+   b. "Buff SubWeapons": Increase regular and Shooter mode damage for some sub-weapons and corresponding item crush attacks (see BuffSubweapons.ips below for exact changes).
    c. "Buff Shooter Strength": Increase the Shooter mode base strength and strength per level to match Vampirekiller.
 10. "Always Allow Speed Dash": Allow activating Pluto + Griffin (increased speed) even when the cards are not obtained.
 11. "Halve DSS Cards Placed": Halve the number of placed DSS cards. You will not be able to obtain all DSS cards. Cards could randomly be skewed to action or attribute.
-12. "Countdown": Display a counter on the HUD showing the number of magic items and cards remaining in the current area.
-13. "Subweapon Shuffle": Randomize which subweapon is in which subweapon location. The numbers of subweapons present in the original game are preserved. Subweapons are only placed in locations that already had a subweapon.
-14. "No MP Drain":  Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.
-15. "All Bosses Required": A Last Key will be placed behind every boss except Dracula. All eight Last Keys will be required. The other Last Key settings will be ignored.
-16. "All Bosses and Battle Arena Required": Same as previous, except a ninth key will also be placed at the end of the Battle Arena. The other Last Key settings (and normal All Bosses logic) will be ignored.
-17. "DSS Run Speed": The Pluto and Griffin DSS card speed increase will apply even when jumping.
-18. "Skip Cutscenes": Cutscenes will proceed without dialogue.
-19. "Skip Magic Item Tutorials": Magic Items will no longer provide guidance on item use when obtained.
-20. "Nerf Roc Wing": Roc Wing will be less effective while Double or Kick Boots have not yet been obtained. Read the guide below for details.
-21. "Add Battle Arena Music": Music will be added to the Battle Arena. This could cause framerate drops in certain rooms.
+12. "Always Random Pluto and Griffin": Ensures the Pluto and Griffin cards are always placed when the DSS card count is halved.
+13. "Countdown": Display a counter on the HUD showing the number of magic items and cards remaining in the current area.
+14. "Subweapon Shuffle": Randomize which sub-weapon is in which sub-weapon location. The numbers of sub-weapons present in the original game are preserved. Subweapons are only placed in locations that already had a sub-weapon.
+15. "Oops Only Two": Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons. Overrides Subweapon Shuffle (14).
+16. "No MP Drain":  Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.
+17. "All Bosses Required": A Last Key will be placed behind every boss except Dracula. All eight Last Keys will be required. The other Last Key settings will be ignored.
+18. "All Bosses and Battle Arena Required": Same as previous, except a ninth key will also be placed at the end of the Battle Arena. The other Last Key settings (and normal All Bosses logic) will be ignored.
+19. "DSS Run Speed": The Pluto and Griffin DSS card speed increase will apply even when jumping.
+20. "Skip Cutscenes": Cutscenes will proceed without dialogue.
+21. "Skip Magic Item Tutorials": Magic Items will no longer provide guidance on item use when obtained.
+22. "Nerf Roc Wing": Roc Wing will be less effective while Double or Kick Boots have not yet been obtained. Read the guide below for details.
+23. "Add Battle Arena Music": Music will be added to the Battle Arena. This could cause framerate drops in certain rooms.
 
 # "Nerf Roc Wing" guide:
 
@@ -303,7 +305,7 @@ BuffFamiliars.ips
 Optional patch created by Fusecavator. Doubles damage of projectiles fired by ranged familiars.
 
 BuffSubweapons.ips
-Optional patch created by Fusecavator. Increases the base damage of some subweapons. Changes below (normal multiplier on left, shooter on right):
+Optional patch created by Fusecavator. Increases the base damage of some sub-weapons. Changes below (normal multiplier on left, shooter on right):
   Original: 
     Dagger: 45 / 141
     Dagger crush: 32 / 45
@@ -360,16 +362,20 @@ Patch created by Liquid Cat. Makes Vampire Killer the background music of the Ba
 
 # Changes:
 
+1.4.3:
+  - Added a toggle to ensure Pluto and Griffin are in the pool of cards when DSS cards are halved. Intended to be paired with not having "Always Allow Speed Dash" enabled.
+  - Added a toggle to populate the 96 sub-weapon candles with only two randomly-selected sub-weapon types, evenly split with 48 copies each.
+
 1.4.2:
   - Added a toggle to enable or disable the patch to add music to the Battle Arena.
 
 1.4.1:
-  - Malaert64 added Liquid Cat's BattleArenaMusic.ips patch.
-  - Malaert64 made another alteration to item logic: Battle Arena Devil will always drop Shinning Armor when All Bosses and Battle Arena Required is enabled, to compensate for Shinning Armor being removed from the end of Battle Arena.
+  - TheOneCalledJ added Liquid Cat's BattleArenaMusic.ips patch.
+  - TheOneCalledJ made another alteration to item logic: Battle Arena Devil will always drop Shinning Armor when All Bosses and Battle Arena Required is enabled, to compensate for Shinning Armor being removed from the end of Battle Arena.
 
 1.4:
-  - Malaert64 edited the randomizer drop tables and distribution logic to support the new Tiered Item Drops optional rule which replaces Random Item Hardmode.
-  - Malaert64 added the All Bosses and Battle Arena Required optional rule which requires that not only all bosses, but also the Battle Arena be completed in its entirety to obtain an additional required Last Key.
+  - TheOneCalledJ edited the randomizer drop tables and distribution logic to support the new Tiered Item Drops optional rule which replaces Random Item Hardmode.
+  - TheOneCalledJ added the All Bosses and Battle Arena Required optional rule which requires that not only all bosses, but also the Battle Arena be completed in its entirety to obtain an additional required Last Key.
 
 1.3:
   - Added a patch by Fusecavator to fix the garbled Magic Item issue.
@@ -394,9 +400,9 @@ Patch created by Liquid Cat. Makes Vampire Killer the background music of the Ba
 
 Beta 1.4:
   - Added optional rule to enable the countdown feature, showing the number of magic items and cards remaining in the current area.
-  - Added optional rule to enable subweapon shuffle mode. This randomizes which subweapon is in which subweapon location. The numbers of subweapons
+  - Added optional rule to enable sub-weapon shuffle mode. This randomizes which sub-weapon is in which sub-weapon location. The numbers of sub-weapons
     present in the original game are preserved (16 holy waters, 19 axes, 23 knives, 5 crosses, and 7 stopwatches). Subweapons are only placed in 
-    locations that already had a subweapon. Also, fusecavator fixed a bug (identified by Malaert64 and Amadeus) which had prevented candles' (as opposed to torches) subweapons from being randomized.
+    locations that already had a sub-weapon. Also, fusecavator fixed a bug (identified by TheOneCalledJ and Amadeus) which had prevented candles' (as opposed to torches) sub-weapons from being randomized.
 
 Beta 1.3:
   - Minor logic change added to set boss drops first, preventing bosses from having the same drop.

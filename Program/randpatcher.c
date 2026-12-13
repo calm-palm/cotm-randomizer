@@ -143,7 +143,11 @@ int randompatch(FILE* rom, unsigned int randomizer_seed, struct seed_options *op
     }
 
     if (options->subweaponShuffle) {
-      subweapon_shuffle(rom, randomizer_seed);
+      subweapon_shuffle(rom, randomizer_seed, false);
+    }
+
+    if (options->oopsOnlyTwo) {
+        subweapon_shuffle(rom, randomizer_seed, true);
     }
 
     if (options->noMPDrain)

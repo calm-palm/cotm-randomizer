@@ -71,6 +71,10 @@ void optionMenu(struct seed_options *options)
         {
             options->halveDSSCards = !options->halveDSSCards;
         }
+        else if (selection == MENU_ALWAYSPLUTOGRIFFIN)
+        {
+            options->alwaysRandPlutoGriffin = !options->alwaysRandPlutoGriffin;
+        }
         else if (selection == MENU_COUNTDOWN)
         {
             options->countdown = !options->countdown;
@@ -78,6 +82,10 @@ void optionMenu(struct seed_options *options)
         else if (selection == MENU_SUBWEAPONSHUFFLE)
         {
             options->subweaponShuffle = !options->subweaponShuffle;
+        }
+        else if (selection == MENU_OOPSONLYTWO)
+        {
+            options->oopsOnlyTwo = !options->oopsOnlyTwo;
         }
         else if (selection == MENU_NOMPDRAIN)
         {
@@ -163,16 +171,18 @@ static void displayMenu(struct seed_options *options)
     printf("[%s] 9. Select optional balance changes. Starred when any optional balance change is enabled.\n", (options->applyBuffFamiliars || options->applyBuffSubweapons || options->applyShooterStrength) ? checked : unchecked);
     printf("[%s] 10. Allow activating Pluto + Griffin (increased speed) even when the cards are not obtained.\n", options->applyAllowSpeedDash ? checked : unchecked);
     printf("[%s] 11. Halve the number of placed DSS cards. You will not be able to obtain all DSS cards. Cards could randomly be skewed to action or attribute.\n", options->halveDSSCards ? checked : unchecked);
-    printf("[%s] 12. Display a counter on the HUD showing the number of magic items and cards remaining in the current area.\n", options->countdown ? checked : unchecked);
-    printf("[%s] 13. Randomize which subweapon is in which subweapon location. The numbers of subweapons present in the original game are preserved. Subweapons are only placed in locations that already had a subweapon.\n", options->subweaponShuffle ? checked : unchecked);
-    printf("[%s] 14. Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.\n", options->noMPDrain ? checked : unchecked);
-    printf("[%s] 15. All bosses mode. A Last Key will be placed behind every boss except Dracula. All eight will be required. The other Last Key settings will be ignored.\n", options->allBossesRequired ? checked : unchecked);
-    printf("[%s] 16. All bosses + Battle Arena mode. Same as previous, except a ninth key will be placed at the end of Battle Arena. The other Last Key settings will be ignored.\n", options->allBossesAndBattleArenaRequired ? checked : unchecked);
-    printf("[%s] 17. Patch DSS run speed increase. The Pluto and Griffin DSS card speed increase will apply even when jumping.\n", options->dssRunSpeed ? checked : unchecked);
-    printf("[%s] 18. Skip cutscenes. Cutscenes will proceed without dialogue.\n", options->skipCutscenes ? checked : unchecked);
-    printf("[%s] 19. Skip Magic Item tutorials. Magic Items will no longer provide guidance on item use when obtained.\n", options->skipMagicItemTutorials ? checked : unchecked);
-    printf("[%s] 20. Nerf the Roc Wing. Roc Wing will be less effective while Double or Kick Boots have not yet been obtained. Read the guide for details.\n", options->nerfRocWing ? checked : unchecked);
-    printf("[%s] 21. Add Battle Arena Music. Music will be added to the Battle Arena. This could cause framerate drops in certain rooms.\n", options->battleArenaMusic ? checked : unchecked);
+    printf("[%s] 12. Guarantee that Pluto and Griffin cards are placed when DSS cards are halved.\n", options->alwaysRandPlutoGriffin ? checked : unchecked);
+    printf("[%s] 13. Display a counter on the HUD showing the number of magic items and cards remaining in the current area.\n", options->countdown ? checked : unchecked);
+    printf("[%s] 14. Randomize which sub-weapon is in which sub-weapon location. The numbers of sub-weapons present in the original game are preserved. Subweapons are only placed in locations that already had a sub-weapon.\n", options->subweaponShuffle ? checked : unchecked);
+    printf("[%s] 15. Randomly populate the 96 sub-weapon candles with 48 copies of two different sub-weapons. Overrides sub-weapon shuffle (14).\n", options->oopsOnlyTwo ? checked : unchecked);
+    printf("[%s] 16. Disable the Battle Arena's MP drain effect. You will be able to use DSS in the Battle Arena without MP restoring items.\n", options->noMPDrain ? checked : unchecked);
+    printf("[%s] 17. All bosses mode. A Last Key will be placed behind every boss except Dracula. All eight will be required. The other Last Key settings will be ignored.\n", options->allBossesRequired ? checked : unchecked);
+    printf("[%s] 18. All bosses + Battle Arena mode. Same as previous, except a ninth key will be placed at the end of Battle Arena. The other Last Key settings will be ignored.\n", options->allBossesAndBattleArenaRequired ? checked : unchecked);
+    printf("[%s] 19. Patch DSS run speed increase. The Pluto and Griffin DSS card speed increase will apply even when jumping.\n", options->dssRunSpeed ? checked : unchecked);
+    printf("[%s] 20. Skip cutscenes. Cutscenes will proceed without dialogue.\n", options->skipCutscenes ? checked : unchecked);
+    printf("[%s] 21. Skip Magic Item tutorials. Magic Items will no longer provide guidance on item use when obtained.\n", options->skipMagicItemTutorials ? checked : unchecked);
+    printf("[%s] 22. Nerf the Roc Wing. Roc Wing will be less effective while Double or Kick Boots have not yet been obtained. Read the guide for details.\n", options->nerfRocWing ? checked : unchecked);
+    printf("[%s] 23. Add Battle Arena Music. Music will be added to the Battle Arena. This could cause framerate drops in certain rooms.\n", options->battleArenaMusic ? checked : unchecked);
 
     printf("\n>");
 }
@@ -186,7 +196,7 @@ static void displayBalanceChangesMenu(struct seed_options *options)
     printf("When you wish you return to the previous menu, type \"0\" and then press enter.\n\n");
 
     printf("[%s] 1. Doubles the damage dealt by projectiles fired by familiars.\n", options->applyBuffFamiliars ? checked : unchecked);
-    printf("[%s] 2. Increase regular and Shooter mode damage for some subweapons and corresponding item crush attacks.\n", options->applyBuffSubweapons ? checked : unchecked);
+    printf("[%s] 2. Increase regular and Shooter mode damage for some sub-weapons and corresponding item crush attacks.\n", options->applyBuffSubweapons ? checked : unchecked);
     printf("[%s] 3. Increase the Shooter mode base strength and strength per level to match Vampirekiller.\n", options->applyShooterStrength ? checked : unchecked);
     
     printf("\n>");
