@@ -31,16 +31,18 @@ const char* cotmr_option_list() {
            "opt,10,bool,doNotRandomizeItems,Do Not Randomize Items,0\n"
            "opt,11,bool,tieredItemsMode,Tiered Items Mode,0\n"
            "opt,12,bool,halveDSSCards,Halve DSS Cards Placed,0\n"
-           "opt,13,bool,countdown,Countdown,0\n"
-           "opt,14,bool,subShuffle,Subweapon Shuffle,0\n"
-           "opt,15,bool,noMPDrain,Disable Battle Arena MP Drain,0\n"
-           "opt,16,bool,allBosses,Require All Bosses,0\n"
-           "opt,17,bool,allBossesAndBattleArena,Require All Bosses and Battle Arena,0\n"
-           "opt,18,bool,dssRunSpeed,DSS Pluto and Griffin Run Speed in Air,0\n"
-           "opt,19,bool,skipCutscenes,Skip Cutscene Dialogue,0\n"
-           "opt,20,bool,skipMagicItemTutorials,Skip Magic Item Tutorials,0\n"
-           "opt,21,bool,nerfRocWing,Nerf Roc Wing,0\n"
-           "opt,22,bool,battleArenaMusic,Add Music to Battle Arena,0\n";
+           "opt,13,bool,alwaysRandPlutoGriffin,Pluto and Griffin Always in Halved DSS Card Pool,0\n"
+           "opt,14,bool,countdown,Countdown,0\n"
+           "opt,15,bool,subShuffle,Subweapon Shuffle,0\n"
+           "opt,16,bool,oopsOnlyTwo,Only Two Subweapon Choices in Subweapon Shuffle,0\n"
+           "opt,17,bool,noMPDrain,Disable Battle Arena MP Drain,0\n"
+           "opt,18,bool,allBosses,Require All Bosses,0\n"
+           "opt,19,bool,allBossesAndBattleArena,Require All Bosses and Battle Arena,0\n"
+           "opt,20,bool,dssRunSpeed,DSS Pluto and Griffin Run Speed in Air,0\n"
+           "opt,21,bool,skipCutscenes,Skip Cutscene Dialogue,0\n"
+           "opt,22,bool,skipMagicItemTutorials,Skip Magic Item Tutorials,0\n"
+           "opt,23,bool,nerfRocWing,Nerf Roc Wing,0\n"
+           "opt,24,bool,battleArenaMusic,Add Music to Battle Arena,0\n";
 }
 
 static void set_option_val(struct seed_options *options, int opt, int val) {
@@ -85,33 +87,39 @@ static void set_option_val(struct seed_options *options, int opt, int val) {
             options->halveDSSCards = val;
             break;
         case 13:
-            options->countdown = val;
+            options->alwaysRandPlutoGriffin = val;
             break;
         case 14:
-            options->subweaponShuffle = val;
+            options->countdown = val;
             break;
         case 15:
-            options->noMPDrain = val;
+            options->subweaponShuffle = val;
             break;
         case 16:
-            options->allBossesRequired = val;
+            options->oopsOnlyTwo = val;
             break;
         case 17:
-            options->allBossesAndBattleArenaRequired = val;
+            options->noMPDrain = val;
             break;
         case 18:
-            options->dssRunSpeed = val;
+            options->allBossesRequired = val;
             break;
         case 19:
-            options->skipCutscenes = val;
+            options->allBossesAndBattleArenaRequired = val;
             break;
         case 20:
-            options->skipMagicItemTutorials = val;
+            options->dssRunSpeed = val;
             break;
         case 21:
-            options->nerfRocWing = val;
+            options->skipCutscenes = val;
             break;
         case 22:
+            options->skipMagicItemTutorials = val;
+            break;
+        case 23:
+            options->nerfRocWing = val;
+            break;
+        case 24:
             options->battleArenaMusic = val;
             break;
     }
@@ -135,8 +143,10 @@ int cotmr_randomize(int seed, char* option_str) {
         false, // doNotRandomizeItems
         false, // tieredItemsMode 
         false, // halveDSSCards
+        false, // alwaysRandPlutoGriffin
         false, // countdown
         false, // subweaponShuffle
+        false, // oopsOnlyTwo
         false, // noMPDrain
         false, // allBossesRequired
         false, // allBossesAndBattleArenaRequired
